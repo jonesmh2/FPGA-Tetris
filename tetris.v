@@ -45,7 +45,7 @@ module tetris (
 	reg [27:0] speed;
 	reg [27:0] output_speed;
 	 
-   wire active_pixels;
+   wire w_active;
    wire [9:0] w_x, w_y;
 	 
 	wire block_landed;
@@ -111,7 +111,7 @@ module tetris (
 		.hsync(VGA_HS),
 		.vsync(VGA_VS),
 
-		.active_pixels(active_pixels),
+		.active_pixels(w_active),
 
 		.xPixel(w_x),
 		.yPixel(w_y),
