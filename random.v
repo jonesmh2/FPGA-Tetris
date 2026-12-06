@@ -1,7 +1,7 @@
 module random (
     input clk,
     input rst,
-	 input en,
+	input wire en,
     output wire [2:0] random_out
 );
 
@@ -11,6 +11,10 @@ module random (
     // Standard 3-bit LFSR polynomial: x^3 + x^2 + 1
     // The feedback taps are bits 2 and 1.
     assign feedback = lfsr[2] ^ lfsr[1];
+	
+	initial begin
+		lfsr = 3'b001;
+	end
 	
     always @(posedge clk or negedge rst) begin
         if (rst == 1'b0) begin
