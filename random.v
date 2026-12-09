@@ -1,6 +1,6 @@
 module random (
-    input  wire clk,
-    input  wire rst,
+    input clk,
+    input rst,
 	 input wire en,
     output wire [2:0] random_out
 );
