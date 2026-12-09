@@ -37,7 +37,7 @@ module tetris (
 	assign HEX4 = seg7_dig4;
 	assign HEX5 = seg7_dig5;
 	
-	six_decimal_vals hex_display(.score(score), .level(level), .seg7_dig5(seg7_dig5), .seg7_dig4(seg7_dig4), .seg7_dig3(seg7_dig3), .seg7_dig2(seg7_dig2), .seg7_dig1(seg7_dig1), .seg7_dig0(seg7_dig0));
+	six_decimal_vals hex_display(.score(score), .level(level), .game_over(game_over), .seg7_dig5(seg7_dig5), .seg7_dig4(seg7_dig4), .seg7_dig3(seg7_dig3), .seg7_dig2(seg7_dig2), .seg7_dig1(seg7_dig1), .seg7_dig0(seg7_dig0));
 	
 	reg [14:0] score;
 	reg [7:0] level;
@@ -125,10 +125,9 @@ module tetris (
 		.clk(clk), .rst(rst), .x(w_x), .y(w_y), .active(w_active),
 		.grid_x(current_grid_x), .grid_y(current_grid_y), .board(board), .rotate(rotate), .block_landed(block_landed), .game_over(game_over),
       .r(VGA_R), .g(VGA_G), .b(VGA_B),
-		//.vga_color(vga_color),
 		.x0(x0), .x1(x1), .x2(x2), .x3(x3), .y0(y0), .y1(y1), .y2(y2), .y3(y3)
     );
-
+	 
 	reg [5:0] S;	 
 	reg [5:0] NS;
 
@@ -156,9 +155,10 @@ module tetris (
 				INC_Y = 6'd21,
 				RST_VALS = 6'd22,
 				INC_SCORE = 6'd23,
-				IS_GAME_OVER = 6'd24,
-				DONE = 6'd25,
-				ERROR = 6'd26;
+				INC_LEVEL = 6'd24,
+				IS_GAME_OVER = 6'd25,
+				DONE = 6'd26,
+				ERROR = 6'd27;
 				
 	always @ (posedge clk or negedge rst)
 	begin
@@ -318,6 +318,11 @@ module tetris (
 			
 			INC_SCORE:
 			begin
+				NS = INC_LEVEL;
+			end
+			
+			INC_LEVEL:
+			begin
 				NS = IS_GAME_OVER;
 			end
 			
@@ -357,10 +362,6 @@ module tetris (
 			speed <= 28'd30000000;
 			
 		end else begin
-			if (score == 75 * level) begin
-				level <= level + 1'b1;
-				speed <= speed - (28'd1800000 * level);
-			end
 			case(S)
 				DROP_BLOCK:
 				begin
@@ -465,6 +466,14 @@ module tetris (
 						3'd4: score <= score + (level * 27);
 						default score <= score;
 					endcase
+				end
+				
+				INC_LEVEL:
+				begin
+					if (score >= 15'd75 * level) begin
+						level <= level + 1'b1;
+						speed <= speed - (28'd1800000 * level);
+					end
 				end
 				
 				IS_GAME_OVER:
