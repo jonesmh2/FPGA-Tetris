@@ -1,3 +1,4 @@
+// Note: This module was generated with the assistance of Google Gemini
 module edge_detector (
     input clk,
     input btn_n,  // Active-low button input from DE1-SoC
