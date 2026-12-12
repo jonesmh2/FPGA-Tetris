@@ -1,3 +1,4 @@
+// Note: This module was generated with the assistance of Google Gemini
 module random (
     input clk,
     input rst,
